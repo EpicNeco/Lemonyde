@@ -1,5 +1,5 @@
 ## insert `main` README.md but for experemental qt ui here lol
-yea pretty much no changes other than install + ui
+yea pretty much no changes other than install + ui *(SUPER BUGGY!!!)*
 ## Install
 ```sh
 git clone -b qt-test https://github.com/epicneco/lemonyde/

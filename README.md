@@ -2,10 +2,14 @@
   
 <img width="200" height="200" alt="lemonyde-logo" src="/assets/lemonyde.svg" />
 
-# 🍹🍋 Lemonyde 
+# 🍹🍋 Lemonyde
+![GitHub License](https://img.shields.io/github/license/epicneco/lemonyde?style=for-the-badge&logo=gnu&logoColor=%23A42E2B&labelColor=black&color=%23A42E2B)
+![GitHub Release](https://img.shields.io/github/v/release/epicneco/lemonyde?style=for-the-badge&logo=git&label=latest&labelColor=black&color=%23F03C2E)
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/epicneco/lemonyde/total?style=for-the-badge&logo=GitHub&labelColor=black&color=gray)
+![Platform](https://img.shields.io/badge/platform-linux-white?logo=linux&logoColor=000000&style=for-the-badge&color=f5bd20&labelColor=FDEFC7)
+![Discord](https://img.shields.io/discord/1541849281298829353?style=for-the-badge&logo=Discord&logoColor=white&label=discord&labelColor=%235865F2&color=black)
 </div>
 
-[![Discord](https://img.shields.io/discord/1541849281298829353?logo=discord&logoColor=white&label=discord&color=4d3dff)](https://dc.gg/lemonyde)
 
 An unofficial, community-made **bootstrapper for [Mocktail](<https://mocktail.bigrat.space>)** application
 that runs Roblox on Linux. Lemonyde gives Mocktail a native GTK4 +

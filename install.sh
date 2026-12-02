@@ -45,8 +45,8 @@ Options:
                    Ask before each install step instead of just doing it
   --no-mocktail    Don't auto-install Mocktail at the end (Flatpak or native)
                    (alias: --no-sober)
-  --no-deps        Don't auto-install GTK4/libadwaita dev packages (fail if missing)
-  --no-rust        Don't auto-install Rust via rustup (fail if cargo missing)
+  --no-deps        Don't auto-install Qt 6/CMake build packages (fail if missing)
+  --no-rust        Accepted for backwards compatibility (Rust is no longer used)
   --no-flatpak     Don't auto-install Flatpak (used only when Mocktail
                    isn't already installed natively)
   --repo URL       Git repo to clone when no local checkout is found
@@ -186,12 +186,12 @@ pkg_install() {
 print_manual_deps() {
   echo "Install them for your distro, then re-run this script (or re-run with automation):"
   echo
-  echo "  Debian/Ubuntu:  sudo apt-get install libgtk-4-dev libadwaita-1-dev build-essential pkg-config curl git flatpak"
-  echo "  Fedora/RHEL:    sudo dnf install gtk4-devel libadwaita-devel gcc gcc-c++ make pkg-config curl git flatpak"
-  echo "  Arch/CachyOS:   sudo pacman -S --needed gtk4 libadwaita base-devel pkg-config curl git flatpak"
-  echo "  openSUSE:       sudo zypper install gtk4-devel libadwaita-devel patterns-devel-base-devel_basis pkg-config curl git flatpak"
-  echo "  Alpine:         sudo apk add gtk4.0-dev libadwaita-dev build-base pkgconfig curl git flatpak"
-  echo "  Void:           sudo xbps-install -Sy gtk4-devel libadwaita-devel base-devel pkg-config curl git flatpak"
+  echo "  Debian/Ubuntu:  sudo apt-get install qt6-base-dev libqt6svg6-dev cmake ninja-build build-essential pkg-config curl git flatpak"
+  echo "  Fedora/RHEL:    sudo dnf install qt6-qtbase-devel qt6-qtsvg-devel cmake ninja-build gcc gcc-c++ make pkg-config curl git flatpak"
+  echo "  Arch/CachyOS:   sudo pacman -S --needed qt6-base qt6-svg cmake ninja base-devel pkg-config curl git flatpak"
+  echo "  openSUSE:       sudo zypper install qt6-base-devel qt6-svg-devel cmake ninja patterns-devel-base-devel_basis pkg-config curl git flatpak"
+  echo "  Alpine:         sudo apk add qt6-qtbase-dev qt6-qtsvg-dev cmake ninja build-base pkgconfig curl git flatpak"
+  echo "  Void:           sudo xbps-install -Sy qt6-base-devel qt6-svg-devel cmake ninja base-devel pkg-config curl git flatpak"
   echo
 }
 
@@ -201,7 +201,7 @@ deps_for() {
   case "${mgr}" in
     apt)
       case "${kind}" in
-        dev) echo "libgtk-4-dev libadwaita-1-dev build-essential pkg-config" ;;
+        dev) echo "qt6-base-dev libqt6svg6-dev cmake ninja-build build-essential pkg-config" ;;
         git) echo "git" ;;
         curl) echo "curl ca-certificates" ;;
         flatpak) echo "flatpak" ;;
@@ -209,7 +209,7 @@ deps_for() {
       ;;
     dnf|yum)
       case "${kind}" in
-        dev) echo "gtk4-devel libadwaita-devel gcc gcc-c++ make pkg-config" ;;
+        dev) echo "qt6-qtbase-devel qt6-qtsvg-devel cmake ninja-build gcc gcc-c++ make pkg-config" ;;
         git) echo "git" ;;
         curl) echo "curl ca-certificates" ;;
         flatpak) echo "flatpak" ;;
@@ -217,7 +217,7 @@ deps_for() {
       ;;
     pacman)
       case "${kind}" in
-        dev) echo "gtk4 libadwaita base-devel pkg-config" ;;
+        dev) echo "qt6-base qt6-svg cmake ninja base-devel pkg-config" ;;
         git) echo "git" ;;
         curl) echo "curl ca-certificates" ;;
         flatpak) echo "flatpak" ;;
@@ -225,7 +225,7 @@ deps_for() {
       ;;
     zypper)
       case "${kind}" in
-        dev) echo "gtk4-devel libadwaita-devel patterns-devel-base-devel_basis pkg-config" ;;
+        dev) echo "qt6-base-devel qt6-svg-devel cmake ninja patterns-devel-base-devel_basis pkg-config" ;;
         git) echo "git" ;;
         curl) echo "curl ca-certificates" ;;
         flatpak) echo "flatpak" ;;
@@ -233,7 +233,7 @@ deps_for() {
       ;;
     apk)
       case "${kind}" in
-        dev) echo "gtk4.0-dev libadwaita-dev build-base pkgconfig" ;;
+        dev) echo "qt6-qtbase-dev qt6-qtsvg-dev cmake ninja build-base pkgconfig" ;;
         git) echo "git" ;;
         curl) echo "curl ca-certificates" ;;
         flatpak) echo "flatpak" ;;
@@ -241,7 +241,7 @@ deps_for() {
       ;;
     xbps)
       case "${kind}" in
-        dev) echo "gtk4-devel libadwaita-devel base-devel pkg-config" ;;
+        dev) echo "qt6-base-devel qt6-svg-devel cmake ninja base-devel pkg-config" ;;
         git) echo "git" ;;
         curl) echo "curl ca-certificates" ;;
         flatpak) echo "flatpak" ;;
@@ -249,7 +249,7 @@ deps_for() {
       ;;
     eopkg)
       case "${kind}" in
-        dev) echo "libgtk-4-devel libadwaita-devel system.devel pkg-config" ;;
+        dev) echo "qt6-base-devel qt6-svg-devel cmake ninja system.devel pkg-config" ;;
         git) echo "git" ;;
         curl) echo "curl ca-certificates" ;;
         flatpak) echo "flatpak" ;;
@@ -328,7 +328,7 @@ else
   if [[ -f "${SCRIPT_SOURCE}" ]] && [[ "${SCRIPT_SOURCE}" != /dev/fd/* ]] && [[ "${SCRIPT_SOURCE}" != /proc/self/fd/* ]]; then
     CANDIDATE_DIR="$(cd "$(dirname "${SCRIPT_SOURCE}")" && pwd)"
   fi
-  if [[ -n "${CANDIDATE_DIR}" && ( -f "${CANDIDATE_DIR}/Cargo.toml" || -f "${CANDIDATE_DIR}/src/Cargo.toml" ) ]]; then
+  if [[ -n "${CANDIDATE_DIR}" && -f "${CANDIDATE_DIR}/CMakeLists.txt" ]]; then
     SRC_DIR="${CANDIDATE_DIR}"
   else
     # Piped via curl, or script shipped without sources: clone the repo.
@@ -355,19 +355,14 @@ else
   fi
 fi
 
-# Resolve the Cargo manifest automatically (supports both layouts):
-#   ./Cargo.toml        (classic root layout)
-#   ./src/Cargo.toml    (current Lemonyde layout, manifest lives in src/)
+# Resolve the CMake project (the Qt UI is built from the repo root).
 MANIFEST_DIR=""
-if [[ -f "${SRC_DIR}/Cargo.toml" ]]; then
+if [[ -f "${SRC_DIR}/CMakeLists.txt" ]]; then
   MANIFEST_DIR="${SRC_DIR}"
-elif [[ -f "${SRC_DIR}/src/Cargo.toml" ]]; then
-  MANIFEST_DIR="${SRC_DIR}/src"
 else
-  die "Cargo.toml not found in ${SRC_DIR} nor ${SRC_DIR}/src (repo layout unexpected)."
+  die "CMakeLists.txt not found in ${SRC_DIR} (repo layout unexpected)."
 fi
-MANIFEST_PATH="${MANIFEST_DIR}/Cargo.toml"
-info "Using Cargo manifest: ${MANIFEST_PATH}"
+info "Using CMake project: ${MANIFEST_DIR}"
 
 # Resolve .desktop file (root, then AppDir/ — where it currently lives).
 DESKTOP_SRC=""
@@ -376,74 +371,53 @@ for _cand in "${SRC_DIR}/lemonyde.desktop" "${SRC_DIR}/AppDir/lemonyde.desktop";
 done
 [[ -n "${DESKTOP_SRC}" ]] || die "lemonyde.desktop not found in ${SRC_DIR} (checked ./lemonyde.desktop and ./AppDir/lemonyde.desktop)."
 
-# Resolve style.css (root, then assets/ — where it currently lives).
-STYLE_SRC=""
-for _cand in "${SRC_DIR}/style.css" "${SRC_DIR}/assets/style.css"; do
-  if [[ -f "${_cand}" ]]; then STYLE_SRC="${_cand}"; break; fi
-done
-[[ -n "${STYLE_SRC}" ]] || die "style.css not found in ${SRC_DIR} (checked ./style.css and ./assets/style.css)."
-
 ASSETS_DIR="${SRC_DIR}/assets"
 [[ -d "${ASSETS_DIR}" ]] || die "assets/ directory not found in ${SRC_DIR}."
 [[ -f "${ASSETS_DIR}/lemonyde.svg" ]] || die "assets/lemonyde.svg not found in ${SRC_DIR}."
 
-# 1. Rust toolchain — auto-install via rustup when cargo is missing.
-if ! need_cmd cargo; then
-  if [[ "${AUTO_RUST}" != "1" ]]; then
-    die "cargo/rustc not found. Install Rust first: https://rustup.rs (or re-run without --no-rust to auto-install via rustup)."
+# 1. Qt 6 + CMake toolchain (needed to build) — auto-install.
+qt6_present() {
+  if need_cmd qmake6; then
+    return 0
   fi
-  c_yellow "Rust toolchain not found — installing automatically via rustup…"
-  if ! need_cmd curl; then
-    if need_cmd wget; then
-      c_yellow "curl not found, using wget to fetch rustup…"
-    else
-      c_yellow "curl not found — installing it first…"
-      ensure_pkg curl "curl"
+  if need_cmd pkg-config && pkg-config --exists Qt6Widgets Qt6Svg Qt6Concurrent 2>/dev/null; then
+    return 0
+  fi
+  if need_cmd cmake; then
+    local probe="${WORKDIR:-${TMPDIR:-/tmp}}/lemonyde-qt-probe"
+    mkdir -p "${probe}"
+    cat > "${probe}/CMakeLists.txt" <<'CMAKE'
+cmake_minimum_required(VERSION 3.21)
+project(qtprobe LANGUAGES CXX)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Svg Concurrent)
+CMAKE
+    if cmake -S "${probe}" -B "${probe}/build" >/dev/null 2>&1; then
+      rm -rf "${probe}"
+      return 0
     fi
+    rm -rf "${probe}"
   fi
-  if need_cmd curl; then
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
-  elif need_cmd wget; then
-    wget -qO- https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
-  else
-    die "Neither curl nor wget is available to fetch rustup. Install one and re-run."
-  fi
-  # Pick up cargo for the rest of this script run.
-  export PATH="${HOME}/.cargo/bin:${PATH}"
-  if [[ -f "${HOME}/.cargo/env" ]]; then
-    # shellcheck disable=SC1091
-    . "${HOME}/.cargo/env" || true
-  fi
-  need_cmd cargo || die "rustup install finished but cargo is still not on PATH. Add \$HOME/.cargo/bin to PATH and re-run."
-  c_green "Rust installed: $(cargo --version)"
-else
-  info "Found $(cargo --version 2>/dev/null || echo cargo)."
-fi
+  return 1
+}
 
-# 2. GTK4 / libadwaita dev headers (needed to build) — auto-install.
 missing_pkgs=()
-if need_cmd pkg-config; then
-  pkg-config --exists gtk4 2>/dev/null || missing_pkgs+=("gtk4")
-  pkg-config --exists libadwaita-1 2>/dev/null || missing_pkgs+=("libadwaita-1")
-else
-  missing_pkgs+=("pkg-config" "gtk4" "libadwaita-1")
-fi
+need_cmd cmake || missing_pkgs+=("cmake")
+need_cmd pkg-config || missing_pkgs+=("pkg-config")
+qt6_present || missing_pkgs+=("qt6 Widgets/Svg dev files")
 
 if [[ "${#missing_pkgs[@]}" -gt 0 ]]; then
   if [[ "${AUTO_DEPS}" != "1" ]]; then
-    c_yellow "Missing dev packages: ${missing_pkgs[*]}"
+    c_yellow "Missing build dependencies: ${missing_pkgs[*]}"
     print_manual_deps
-    die "Cannot continue without GTK4/libadwaita dev packages. (--no-deps disables auto-install)"
+    die "Cannot continue without Qt 6/CMake build dependencies. (--no-deps disables auto-install)"
   fi
-  c_yellow "Missing dev packages: ${missing_pkgs[*]} — installing automatically…"
-  ensure_pkg dev "GTK4/libadwaita dev packages"
-  # Re-check after install.
-  need_cmd pkg-config || die "pkg-config still missing after install."
-  pkg-config --exists gtk4 2>/dev/null || die "gtk4 dev files still missing after install."
-  pkg-config --exists libadwaita-1 2>/dev/null || die "libadwaita-1 dev files still missing after install."
-  c_green "Dev dependencies satisfied."
+  c_yellow "Missing build dependencies: ${missing_pkgs[*]} — installing automatically…"
+  ensure_pkg dev "Qt 6/CMake build dependencies"
+  need_cmd cmake || die "cmake still missing after install."
+  qt6_present || die "Qt 6 dev files still missing after install."
+  c_green "Build dependencies satisfied."
 else
-  info "Found GTK4 + libadwaita dev files."
+  info "Found Qt 6 + CMake."
 fi
 
 # 3. Flatpak + Flathub (only needed when Mocktail comes from Flatpak) —
@@ -498,25 +472,24 @@ if [[ "${MOCKTAIL_FLAVOR}" != "native" ]] && need_cmd flatpak; then
   fi
 fi
 
-# 4. Build (manifest auto-detected above — no manual Cargo.toml handling needed)
+# 4. Build with CMake/Ninja (or Make if Ninja is unavailable).
 echo "Building Lemonyde (release, this can take a couple of minutes)…"
-(cd "${MANIFEST_DIR}" && env -u RUSTFLAGS -u CARGO_BUILD_RUSTFLAGS cargo build --release)
+BUILD_DIR="${MANIFEST_DIR}/build"
+CMAKE_GENERATOR_ARGS=()
+if need_cmd ninja; then
+  CMAKE_GENERATOR_ARGS=(-G Ninja)
+fi
+cmake -S "${MANIFEST_DIR}" -B "${BUILD_DIR}" "${CMAKE_GENERATOR_ARGS[@]}" -DCMAKE_BUILD_TYPE=Release
+cmake --build "${BUILD_DIR}" --parallel
 
-# Binary lands under the manifest dir (src/target/... for the src/ layout);
-# also check the repo root for the classic layout / custom CARGO_TARGET_DIR.
-BIN_SRC=""
-for _cand in "${MANIFEST_DIR}/target/release/lemonyde" "${SRC_DIR}/target/release/lemonyde"; do
-  if [[ -x "${_cand}" || -f "${_cand}" ]]; then BIN_SRC="${_cand}"; break; fi
-done
-[[ -n "${BIN_SRC}" ]] || die "Build finished but target/release/lemonyde is missing (checked under ${MANIFEST_DIR} and ${SRC_DIR})."
+BIN_SRC="${BUILD_DIR}/lemonyde"
+[[ -x "${BIN_SRC}" || -f "${BIN_SRC}" ]] || die "Build finished but ${BIN_SRC} is missing."
 
-# 5. Install files
+# 5. Install files (the Qt theme and SVGs are compiled into the binary).
 echo "Installing Lemonyde to ${INSTALL_DIR}"
-mkdir -p "${INSTALL_DIR}/assets" "${BIN_DIR}" "${DESKTOP_DIR}" "${ICON_DIR}"
+mkdir -p "${INSTALL_DIR}" "${BIN_DIR}" "${DESKTOP_DIR}" "${ICON_DIR}"
 cp -f "${BIN_SRC}" "${INSTALL_DIR}/lemonyde-bin"
 chmod +x "${INSTALL_DIR}/lemonyde-bin"
-cp -f "${STYLE_SRC}" "${INSTALL_DIR}/style.css"
-cp -rf "${ASSETS_DIR}/." "${INSTALL_DIR}/assets/"
 cp -f "${ASSETS_DIR}/lemonyde.svg" "${ICON_DIR}/lemonyde.svg"
 
 printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "${INSTALL_DIR}/lemonyde-bin" > "${BIN_DIR}/lemonyde"

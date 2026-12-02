@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="style.qss">../assets/style.qss</file>
+        <file alias="lemonyde.svg">../assets/lemonyde.svg</file>
+        <file alias="lemonyde-title.svg">../assets/lemonyde-title.svg</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,333 @@
+/* Lemonyde — Qt 6 Widgets theme.
+   The layout follows Stud's settings window: a category list on the left and
+   scrolling pages on the right. Colours stay Lemonyde's: charcoal panels with
+   yellow and yellow-green accents. */
+
+QWidget {
+    color: #f2edda;
+    font-size: 10pt;
+}
+
+QMainWindow,
+QWidget#root {
+    background: #19191d;
+}
+
+QFrame#header {
+    background: #151518;
+    border-bottom: 1px solid #303036;
+}
+
+QLabel#muted {
+    color: #9a9aa3;
+}
+
+QLabel#heading {
+    color: #ffe45c;
+}
+
+QLabel#warning {
+    background: #352d17;
+    border: 1px solid #6d5a22;
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: #ffe38a;
+}
+
+QLabel#toast {
+    background: #2b2b31;
+    border: 1px solid #4b4b54;
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #fff3bf;
+}
+
+/* ---- Stud-style category sidebar ---- */
+QListWidget#categories {
+    background: #141417;
+    border: none;
+    border-right: 1px solid #2d2d33;
+    padding: 10px 6px;
+    outline: 0;
+}
+
+QListWidget#categories::item {
+    color: #b9b9c2;
+    padding: 9px 12px;
+    margin: 2px 4px;
+    border-radius: 7px;
+}
+
+QListWidget#categories::item:hover {
+    background: #232329;
+    color: #f2edda;
+}
+
+QListWidget#categories::item:selected {
+    background: #2b2b32;
+    color: #ffe45c;
+    border-left: 3px solid #ffd400;
+    padding-left: 9px;
+}
+
+/* ---- Scrolling pages and cards ---- */
+QScrollArea#pageScroll {
+    background: transparent;
+    border: none;
+}
+
+QScrollArea#pageScroll > QWidget > QWidget,
+QStackedWidget {
+    background: transparent;
+}
+
+QWidget#pageContent {
+    background: transparent;
+}
+
+QFrame#card {
+    background: #212126;
+    border: 1px solid #33333b;
+    border-radius: 10px;
+}
+
+QFrame#card QLabel#muted {
+    color: #9a9aa3;
+}
+
+/* ---- Buttons ---- */
+QPushButton {
+    background: #2a2a30;
+    border: 1px solid #3b3b44;
+    border-radius: 7px;
+    padding: 7px 14px;
+    color: #eee9d8;
+}
+
+QPushButton:hover {
+    background: #33333b;
+    border-color: #55555f;
+}
+
+QPushButton:pressed {
+    background: #25252b;
+}
+
+QPushButton:disabled {
+    color: #6d6d76;
+    background: #202025;
+    border-color: #303037;
+}
+
+QPushButton[primary="true"] {
+    background: #ffd400;
+    border-color: #ffd400;
+    color: #1b1b1b;
+    font-weight: 600;
+}
+
+QPushButton[primary="true"]:hover {
+    background: #ffe14d;
+    border-color: #ffe14d;
+}
+
+QPushButton[primary="true"]:pressed {
+    background: #e8c000;
+}
+
+QPushButton[danger="true"] {
+    color: #ff9a9a;
+    background: #332225;
+    border-color: #5b3434;
+}
+
+QPushButton[danger="true"]:hover {
+    background: #43282c;
+    border-color: #7b4444;
+}
+
+QPushButton[flat="true"] {
+    background: transparent;
+    border-color: transparent;
+    padding: 4px;
+}
+
+QPushButton[flat="true"]:hover {
+    background: #33333b;
+    border-color: #44444d;
+}
+
+/* ---- Inputs ---- */
+QLineEdit,
+QComboBox,
+QSpinBox {
+    background: #1b1b1f;
+    border: 1px solid #3b3b44;
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: #f2edda;
+    selection-background-color: #9be23f;
+    selection-color: #19191d;
+}
+
+QLineEdit:focus,
+QComboBox:focus,
+QSpinBox:focus {
+    border-color: #ffd400;
+}
+
+QLineEdit:disabled,
+QComboBox:disabled,
+QSpinBox:disabled {
+    color: #74747d;
+    background: #202024;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 22px;
+}
+
+QComboBox QAbstractItemView {
+    background: #24242a;
+    border: 1px solid #3b3b44;
+    selection-background-color: #3a3a42;
+    selection-color: #fff3bf;
+    outline: 0;
+}
+
+QCheckBox {
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #55555f;
+    border-radius: 4px;
+    background: #1b1b1f;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #ffd400;
+}
+
+QCheckBox::indicator:checked {
+    background: #ffd400;
+    border-color: #ffd400;
+}
+
+/* ---- Tables ---- */
+QTableWidget {
+    background: #1d1d22;
+    alternate-background-color: #222228;
+    border: 1px solid #33333b;
+    border-radius: 8px;
+    gridline-color: #2e2e35;
+    outline: 0;
+}
+
+QTableWidget::item {
+    padding: 6px;
+}
+
+QTableWidget::item:selected {
+    background: #34343c;
+    color: #fff3bf;
+}
+
+QHeaderView::section {
+    background: #26262c;
+    color: #b9b9c2;
+    border: none;
+    border-bottom: 1px solid #3a3a42;
+    padding: 7px;
+    font-weight: 600;
+}
+
+/* ---- Logs ---- */
+QPlainTextEdit#log {
+    background: #141418;
+    border: 1px solid #303037;
+    border-radius: 8px;
+    color: #c9d8b2;
+    padding: 9px;
+    font-family: "JetBrains Mono", "Cascadia Code", "DejaVu Sans Mono", monospace;
+    font-size: 9pt;
+}
+
+/* ---- Tabs (kept close to Stud's settings pages) ---- */
+QTabWidget::pane {
+    border: 1px solid #33333b;
+    border-radius: 8px;
+    top: -1px;
+    background: #1d1d22;
+}
+
+QTabBar::tab {
+    background: #232329;
+    color: #b9b9c2;
+    border: 1px solid #33333b;
+    border-bottom: none;
+    padding: 7px 14px;
+    margin-right: 2px;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+}
+
+QTabBar::tab:selected {
+    background: #1d1d22;
+    color: #ffe45c;
+}
+
+/* ---- Scrollbars ---- */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: #3b3b44;
+    min-height: 28px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #50505a;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: transparent;
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #3b3b44;
+    min-width: 28px;
+    border-radius: 4px;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: transparent;
+    width: 0;
+}
+
+QToolTip {
+    background: #2b2b31;
+    color: #f2edda;
+    border: 1px solid #4b4b54;
+    padding: 5px;
+}

@@ -1,0 +1,3 @@
+/usr/bin/lemonyde
+/usr/share/applications/lemonyde.desktop
+/usr/share/icons/hicolor/scalable/apps/lemonyde.svg

@@ -1,0 +1,27 @@
+{
+	"BUILD_DIR" : "/home/epicneco/Downloads/.extra/lemonyde/build/lemonyde_autogen",
+	"CMAKE_BINARY_DIR" : "/home/epicneco/Downloads/.extra/lemonyde/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/epicneco/Downloads/.extra/lemonyde/build",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/epicneco/Downloads/.extra/lemonyde",
+	"CMAKE_SOURCE_DIR" : "/home/epicneco/Downloads/.extra/lemonyde",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "/home/epicneco/Downloads/.extra/lemonyde/build/lemonyde_autogen/include",
+	"INPUTS" : 
+	[
+		"/home/epicneco/Downloads/.extra/lemonyde/assets/lemonyde-title.svg",
+		"/home/epicneco/Downloads/.extra/lemonyde/assets/lemonyde.svg",
+		"/home/epicneco/Downloads/.extra/lemonyde/assets/style.qss"
+	],
+	"LOCK_FILE" : "/home/epicneco/Downloads/.extra/lemonyde/build/CMakeFiles/lemonyde_autogen.dir/AutoRcc_resources_UVLADIE3JM_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "UVLADIE3JM",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "/usr/lib/qt6/rcc",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "/home/epicneco/Downloads/.extra/lemonyde/build/CMakeFiles/lemonyde_autogen.dir/AutoRcc_resources_UVLADIE3JM_Used.txt",
+	"SOURCE" : "/home/epicneco/Downloads/.extra/lemonyde/src/resources.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

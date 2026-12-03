@@ -11,7 +11,7 @@
 </div>
 
 
-An unofficial, community-made **bootstrapper for [Mocktail](<https://mocktail.bigrat.space>)** application
+An unofficial, community-made passion project **bootstrapper for [Mocktail](<https://mocktail.bigrat.space>)** application
 that runs Roblox on Linux. Lemonyde gives Mocktail a native GTK4 +
 libadwaita GUI for the stuff you'd otherwise do by hand in a terminal or
 text editor: installing/updating/launching Sober, editing FastFlags

@@ -17,7 +17,7 @@ libadwaita GUI for the stuff you'd otherwise do by hand in a terminal or
 text editor: installing/updating/launching Sober, editing FastFlags
 (FFlags), and tweaking its wrapper settings.
 
-## keep in mind : **!!!LEMONYDE IS IN DEVELOPMENT SO EXPECT CHANGES AND BUGS!!!**
+
 
 
 # Install
@@ -33,7 +33,6 @@ or alternatively you can try the [experemental aur/pacman packages](https://gith
 but they are pretty much useless lmao
 
 
-# **Not affiliated with Roblox Corporation or Mocktail/Nightcap Developers.**
 
 ## Features
 
@@ -74,4 +73,10 @@ tricks.
 
 ## License
 
-**Do whatever you like with this bootstrapper as long as you make it FOSS.**
+**Do whatever you like with this bootstrapper as long as you make the changed version FOSS and public.**
+
+
+**Not affiliated with Roblox Corporation or Mocktail/Nightcap Developers.**
+
+
+keep in mind : **!!!LEMONYDE IS IN DEVELOPMENT SO EXPECT CHANGES AND BUGS!!!**

@@ -8,3 +8,4 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ./build/lemonyde
 ```
+this is _**NOT**_ recommended to use normally. Use this ONLY if you want to test the ui. Otherwise use the [main version](https://github.com/epicneco/lemonyde)
